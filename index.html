@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081b33">
+  <meta name="description" content="球探足球分析体验版。浏览模拟赛程，对比球队近期表现，查看进球模型给出的比分与胜平负概率。">
+  <title>球探 · 足球赛事分析</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="frame bar">
+      <a class="brand" href="#home"><img src="./icon.svg" alt="" width="36" height="36">球探</a>
+      <nav aria-label="主导航" id="nav"></nav>
+      <span class="sample">模拟数据</span>
+      <button id="searchButton" aria-expanded="false" aria-controls="search" aria-label="搜索赛事"></button>
+    </div>
+  </header>
+  <div class="frame" id="search" hidden>
+    <input id="query" type="search" placeholder="搜索全部日期的球队或联赛" aria-label="搜索球队或联赛" maxlength="50">
+    <button id="cancel">取消</button>
+  </div>
+  <main class="frame">
+    <section id="schedule" aria-label="比赛列表">
+      <div class="heading"><h1 id="pageTitle">赛事中心</h1><span id="count" aria-live="polite"></span></div>
+      <div id="filters">
+        <div id="dates" role="group" aria-label="比赛日期"></div>
+        <div id="leagues" role="group" aria-label="联赛筛选"></div>
+      </div>
+      <div id="matchList"></div>
+    </section>
+    <article id="details" aria-label="赛事详情"></article>
+    <section id="profile" hidden></section>
+    <noscript>请在浏览器中启用 JavaScript 查看赛事。</noscript>
+  </main>
+  <div role="status" id="notice"></div>
+</body>
+</html>
