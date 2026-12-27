@@ -1,8 +1,10 @@
 const scope = self.registration.scope;
 const cachePrefix = `qiutan:${encodeURIComponent(scope)}:`;
-const cacheName = `${cachePrefix}v2`;
-const assets = ['index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg']
-  .map((file) => new URL(file, scope).href);
+const cacheName = `${cachePrefix}v3`;
+const assets = [
+  'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg',
+  'teams.js', 'model.js', 'data.js', 'snapshot.js'
+].map((file) => new URL(file, scope).href);
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
