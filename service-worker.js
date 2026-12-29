@@ -1,8 +1,8 @@
 const scope=self.registration.scope;
 const prefix='qiutan:'+encodeURIComponent(scope)+':';
-const name=prefix+'db777f3f39d';
+const name=prefix+'d53fd5ebc6d';
 const home=new URL('index.html',scope).href;
-const assets=['index.html','icon.svg','manifest.webmanifest','db777f3f39d.js','db777f3f39d.css','stadium-night.jpg','crests/0.webp'].map(path=>new URL(path,scope).href);
+const assets=['index.html','icon.svg','manifest.webmanifest','d53fd5ebc6d.js','d53fd5ebc6d.css','stadium-night.jpg','crests/0.webp'].map(path=>new URL(path,scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const store=await caches.open(name);
   await store.addAll(assets.map(url=>new Request(url,{cache:'reload'})));
